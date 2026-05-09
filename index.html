@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Melodify – Your Music, Your Way</title>
+  <meta name="description" content="Melodify is a premium Spotify-like music player. Add any audio file and enjoy rich playback controls, playlists, and stunning visualizations." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="10" fill="url(#logoGrad)"/>
+            <path d="M8 9.5C10.5 8.5 14 8.8 16 10.5" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M7.5 12.5C10.5 11.2 14.5 11.5 17 13.5" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M9 15.5C11 14.8 14 15 16 16.5" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="logoGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#1DB954"/>
+                <stop offset="100%" stop-color="#00A8E8"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="logo-text">Melodify</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" id="nav-home" onclick="showSection('home', this)">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+        <span>Home</span>
+      </a>
+      <a href="#" class="nav-item" id="nav-search" onclick="showSection('search', this)">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+        <span>Search</span>
+      </a>
+      <a href="#" class="nav-item" id="nav-library" onclick="showSection('library', this)">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 5h-3v5.5a2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1 2.5-2.5c.57 0 1.08.19 1.5.51V5h4v2zM4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6z"/></svg>
+        <span>Your Library</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-section">
+      <div class="section-title">PLAYLISTS</div>
+      <button class="create-playlist-btn" onclick="createPlaylist()">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+        Create Playlist
+      </button>
+      <div class="playlist-list" id="playlist-list"></div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="section-title">YOUTUBE PLAYLISTS</div>
+      <button class="create-playlist-btn" onclick="importYTPlaylist()">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+        Import Playlist
+      </button>
+      <div class="playlist-list" id="yt-playlist-list"></div>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="user-profile">
+        <div class="user-avatar">JD</div>
+        <div class="user-info">
+          <div class="user-name">Music Lover</div>
+          <div class="user-plan">Free Plan</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content" id="main-content">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="nav-arrows">
+        <button class="arrow-btn" id="back-btn" onclick="history.back()">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+        </button>
+        <button class="arrow-btn" id="forward-btn" onclick="history.forward()">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+        </button>
+      </div>
+      <div class="search-bar" id="topbar-search">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+        <input type="text" placeholder="Search songs, artists..." id="search-input" oninput="handleSearch(this.value)" />
+      </div>
+      <div class="topbar-actions">
+        <label class="add-music-btn" for="file-input" title="Add Music Files">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+          Add Music
+          <input type="file" id="file-input" accept="audio/*,.mp3,.wav,.ogg,.flac,.aac,.m4a,.wma,.opus" multiple onchange="addMusicFiles(this.files)" hidden />
+        </label>
+      </div>
+    </header>
+
+    <!-- Sections -->
+    <div class="content-sections">
+
+      <!-- HOME SECTION -->
+      <section class="section active" id="section-home">
+        <div class="section-header-hero">
+          <h1>Good <span id="greeting-time">Evening</span> 🎵</h1>
+          <p>Discover your favorite music</p>
+        </div>
+
+        <div class="quick-picks" id="quick-picks">
+          <!-- Quick pick cards injected dynamically -->
+        </div>
+
+        <div class="section-block">
+          <div class="section-block-header">
+            <h2>Your Library</h2>
+            <a href="#" onclick="showSection('library', document.getElementById('nav-library'))">See all</a>
+          </div>
+          <div class="cards-grid" id="home-library-grid">
+            <div class="empty-state" id="home-empty">
+              <div class="empty-icon">🎵</div>
+              <h3>No music yet</h3>
+              <p>Click <strong>Add Music</strong> to upload your audio files</p>
+              <label class="btn-primary" for="file-input">
+                <svg viewBox="0 0 24 24" fill="currentColor" style="width:18px;height:18px"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                Add Music Files
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-block" id="recent-section" style="display:none;">
+          <div class="section-block-header">
+            <h2>Recently Played</h2>
+          </div>
+          <div class="cards-row" id="recent-grid"></div>
+        </div>
+      </section>
+
+      <!-- SEARCH SECTION -->
+      <section class="section" id="section-search">
+        <h1 class="section-title-h1">Search</h1>
+        <div class="search-results" id="search-results">
+          <div class="empty-state">
+            <div class="empty-icon">🔍</div>
+            <h3>Find your music</h3>
+            <p>Search by song name or artist</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- LIBRARY SECTION -->
+      <section class="section" id="section-library">
+        <div class="library-header">
+          <h1>Your Library</h1>
+          <div class="library-controls">
+            <label class="btn-icon-label" for="file-input" title="Add files">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+            </label>
+            <select id="sort-select" onchange="sortLibrary(this.value)">
+              <option value="added">Recently Added</option>
+              <option value="name">Name</option>
+              <option value="artist">Artist</option>
+            </select>
+          </div>
+        </div>
+        <div class="library-list" id="library-list">
+          <div class="empty-state" id="library-empty">
+            <div class="empty-icon">🎶</div>
+            <h3>Your library is empty</h3>
+            <p>Add audio files to get started</p>
+            <label class="btn-primary" for="file-input">
+              <svg viewBox="0 0 24 24" fill="currentColor" style="width:18px;height:18px"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+              Add Music Files
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- PLAYLIST SECTION -->
+      <section class="section" id="section-playlist">
+        <div class="playlist-detail-header" id="playlist-detail-header"></div>
+        <div class="playlist-tracks" id="playlist-tracks"></div>
+      </section>
+
+      <!-- YOUTUBE PLAYLISTS GRID SECTION -->
+      <section class="section" id="section-ytplaylists">
+        <div class="library-header">
+          <h1>YouTube Playlists</h1>
+          <button class="btn-primary" onclick="importYTPlaylist()" style="display:flex;align-items:center;gap:.5rem;padding:.6rem 1.2rem;font-size:.875rem">
+            <svg viewBox="0 0 24 24" fill="currentColor" style="width:18px;height:18px"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+            Import Playlist
+          </button>
+        </div>
+        <div class="cards-grid" id="yt-playlists-grid"></div>
+      </section>
+
+      <!-- YOUTUBE PLAYLIST DETAIL SECTION -->
+      <section class="section" id="section-ytplaylist">
+        <div class="playlist-detail-header" id="ytplaylist-header"></div>
+        <div class="library-list" id="ytplaylist-songs"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Now Playing Bar -->
+  <footer class="now-playing-bar" id="now-playing-bar">
+    <div class="now-playing-info" id="now-playing-info">
+      <div class="now-playing-art" id="now-playing-art">
+        <div class="art-placeholder" id="art-placeholder">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+        </div>
+      </div>
+      <div class="now-playing-text">
+        <div class="now-playing-title" id="now-playing-title">—</div>
+        <div class="now-playing-artist" id="now-playing-artist">Select a song to play</div>
+      </div>
+      <button class="like-btn" id="like-btn" onclick="toggleLike()" title="Like">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55l-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z"/></svg>
+      </button>
+    </div>
+
+    <div class="player-controls">
+      <div class="control-buttons">
+        <button class="ctrl-btn" id="shuffle-btn" onclick="toggleShuffle()" title="Shuffle">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.59 9.17L5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41l-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z"/></svg>
+        </button>
+        <button class="ctrl-btn" id="prev-btn" onclick="prevTrack()" title="Previous">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+        </button>
+        <button class="play-pause-btn" id="play-pause-btn" onclick="togglePlayPause()">
+          <svg id="play-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          <svg id="pause-icon" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+        </button>
+        <button class="ctrl-btn" id="next-btn" onclick="nextTrack()" title="Next">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+        </button>
+        <button class="ctrl-btn" id="repeat-btn" onclick="toggleRepeat()" title="Repeat">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg>
+        </button>
+      </div>
+      <div class="progress-container">
+        <span class="time-label" id="current-time">0:00</span>
+        <div class="progress-bar" id="progress-bar" onclick="seekTo(event)">
+          <div class="progress-fill" id="progress-fill"></div>
+          <div class="progress-thumb" id="progress-thumb"></div>
+        </div>
+        <span class="time-label" id="total-time">0:00</span>
+      </div>
+    </div>
+
+    <div class="volume-controls">
+      <button class="ctrl-btn" id="mute-btn" onclick="toggleMute()" title="Mute">
+        <svg id="vol-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+        <svg id="muted-icon" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
+      </button>
+      <div class="volume-bar-wrapper">
+        <div class="volume-bar" id="volume-bar" onclick="setVolume(event)">
+          <div class="volume-fill" id="volume-fill" style="width:80%"></div>
+          <div class="volume-thumb" id="volume-thumb" style="left:80%"></div>
+        </div>
+      </div>
+      <button class="ctrl-btn" id="queue-btn" onclick="toggleQueue()" title="Queue">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M15 6H3v2h12V6zm0 4H3v2h12v-2zM3 16h8v-2H3v2zM17 6v8.18c-.31-.11-.65-.18-1-.18-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3V8h3V6h-5z"/></svg>
+      </button>
+    </div>
+  </footer>
+
+  <!-- Queue Panel -->
+  <div class="queue-panel" id="queue-panel">
+    <div class="queue-header">
+      <h3>Queue</h3>
+      <button class="close-queue" onclick="toggleQueue()">✕</button>
+    </div>
+    <div class="queue-list" id="queue-list"></div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Drag & Drop Overlay -->
+  <div class="drop-overlay" id="drop-overlay">
+    <div class="drop-content">
+      <div class="drop-icon">🎵</div>
+      <h2>Drop your music files here</h2>
+      <p>Supports MP3, WAV, FLAC, AAC, OGG, M4A, OPUS and more</p>
+    </div>
+  </div>
+
+  <audio id="audio-player"></audio>
+
+  <script src="app.js"></script>
+</body>
+</html>
